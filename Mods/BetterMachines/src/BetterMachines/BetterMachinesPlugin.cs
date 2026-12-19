@@ -33,7 +33,7 @@ namespace FasterMachines
         
         public const string MOD_DISP_NAME = "Better Machines";
         
-        public const string VERSION = "1.2.1";
+        public const string VERSION = "1.2.2";
 
         public ItemProto smelterMk2item;
 
@@ -470,17 +470,23 @@ namespace FasterMachines
 
             }
 
+            // Register the callback before patching so a failed unrelated
+            // Harmony patch cannot skip initialization of the MK.IV belt assets.
+            UtilSystem.AddLoadMessageHandler(EntityData_Patch.GetFixMessage);
+            ProtoRegistry.onLoadingFinished += ModifySpeed;
+
             Harmony harmony = new Harmony(MODGUID);
             harmony.PatchAll(Assembly.GetExecutingAssembly());
-            
-            UtilSystem.AddLoadMessageHandler(EntityData_Patch.GetFixMessage);
-
-            ProtoRegistry.onLoadingFinished += ModifySpeed;
         }
        
 
         void ModifySpeed()
         {
+            // Install belt assets before modifying the remaining machine prototypes.
+            beltMk4Item.BuildMode = 2;
+            beltMk4.prefabDesc.beltPrototype = beltMk4Item.ID;
+            BeltLogic_Patches.AddMatAndMesh(beltMk4Item.ID, beltMk4.prefabDesc.beltSpeed);
+
             ItemProto assemblerMk2 = LDB.items.Select(2304);
             CustomAssemblerDesc assDesc2 = new CustomAssemblerDesc()
             {
@@ -560,9 +566,6 @@ namespace FasterMachines
             smelterMk3.prefabDesc.workEnergyPerTick = 24000;
             smelterMk3.prefabDesc.idleEnergyPerTick = 800;
 
-            beltMk4Item.BuildMode = 2; //Belt Build mode
-            beltMk4.prefabDesc.beltPrototype = beltMk4Item.ID;
-            BeltLogic_Patches.AddMatAndMesh();
         }
     }
 }

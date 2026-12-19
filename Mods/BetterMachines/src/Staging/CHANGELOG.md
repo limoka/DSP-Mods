@@ -1,3 +1,19 @@
+### v1.2.2
+
+- Detect the belt renderer's geometry group size and original source tier from game IL.
+- Append custom belt resources at their actual array offset; recognize existing registrations by asset identity.
+- Use the allocated batch array length in rendering, clearing and cleanup loops.
+- Select the custom belt tier by its item prototype, not by a shared speed value.
+- Fall back to vanilla belt visuals when the layout cannot be safely extended.
+- Restore floating CommonAPI and BepInEx package versions; make GameLibs version overridable, defaulting to the latest 0.10.x reference package.
+- Verified compilation against DSP 0.10.35.29659 reference assemblies.
+- Port tank fill animation patch to FactoryStorage.GameTickTank.
+- Initialize MK.IV belt materials and meshes before other prototype changes; release all belt rendering batches.
+- Adapt the prebuild belt gizmo patch to the current game IL.
+- Retain the original plugin GUID, item, model and recipe IDs.
+
+Confirmed in-game on DSP 0.10.35.29659; other game versions and mod combinations have not been exhaustively tested.
+
 
 ### v1.2.1
 - Added Negentropy Smelter upgrade after Plane Smelter (mk3) (Thanks to CheesyCrypto)
